@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exceed Express - Layanan Kurir & Logistik Jayapura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat icon dari Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Pengaturan warna brand Exceed Express */
+        :root {
+            --exceed-orange: #e65c00;
+            --exceed-green: #28a745;
+        }
+        .bg-exceed-orange { background-color: var(--exceed-orange); }
+        .text-exceed-orange { color: var(--exceed-orange); }
+        .bg-exceed-green { background-color: var(--exceed-green); }
+        .border-exceed-orange { border-color: var(--exceed-orange); }
+        .hover-bg-exceed-orange-dark:hover { background-color: #cc5200; }
+        .hover-bg-exceed-green-dark:hover { background-color: #218838; }
+        
+        /* Pola latar belakang hero section */
+        .hero-pattern {
+            background-color: var(--exceed-orange);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navigasi -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-black text-exceed-orange flex items-center gap-2 cursor-pointer">
+                <i data-lucide="package-check" class="w-8 h-8"></i>
+                EXCEED EXPRESS
+            </div>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex space-x-8 text-gray-600 font-semibold items-center">
+                <a href="#" class="text-exceed-orange transition">Beranda</a>
+                <a href="#layanan" class="hover:text-exceed-orange transition">Layanan</a>
+                <a href="#tentang" class="hover:text-exceed-orange transition">Tentang Kami</a>
+            </div>
+            
+            <!-- Tombol Login -->
+            <div>
+                <a href="https://exceedexpressid.github.io/Portal-klien/" target="_blank" class="flex items-center gap-2 bg-exceed-orange hover-bg-exceed-orange-dark text-white px-5 py-2.5 rounded-lg font-bold shadow-md transition duration-300">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    Login Portal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern text-white py-24 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Pengiriman Cepat & Aman<br/>di Jayapura</h1>
+            <p class="text-lg md:text-xl mb-12 text-orange-50 max-w-2xl mx-auto font-medium">Solusi logistik lokal terpercaya dan manajemen pencairan COD transparan untuk dukung pertumbuhan bisnis Olshop Anda.</p>
+            
+            <!-- Kotak Lacak Paket -->
+            <div class="max-w-2xl mx-auto bg-white p-2.5 rounded-xl shadow-2xl flex flex-col md:flex-row gap-2">
+                <div class="flex-1 flex items-center bg-gray-50 rounded-lg px-4 border border-gray-200">
+                    <i data-lucide="search" class="text-gray-400 w-5 h-5"></i>
+                    <input type="text" id="inputResi" placeholder="Masukkan Nomor Resi (Cth: EXCD678041)" class="w-full text-gray-800 px-3 py-3 outline-none bg-transparent">
+                </div>
+                <button onclick="lacakResi()" class="bg-exceed-green hover-bg-exceed-green-dark text-white font-bold px-8 py-3.5 rounded-lg shadow transition duration-300 flex justify-center items-center gap-2 w-full md:w-auto">
+                    <span>Lacak Paket</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Layanan Unggulan Kami</h2>
+                <div class="h-1 w-24 bg-exceed-orange mx-auto rounded"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-exceed-orange hover:shadow-xl transition duration-300 group">
+                    <div class="bg-orange-100 text-exceed-orange w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Pengiriman Lokal Cepat</h3>
+                    <p class="text-gray-600 leading-relaxed">Layanan jemput (pick-up) dan antar paket dengan rute yang terstruktur di seluruh wilayah Jayapura dan sekitarnya.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-exceed-orange hover:shadow-xl transition duration-300 group">
+                    <div class="bg-orange-100 text-exceed-orange w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="tag" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Sistem Tarif Flat</h3>
+                    <p class="text-gray-600 leading-relaxed">Memberikan kemudahan perhitungan ongkos kirim dasar bagi para mitra penjual tanpa adanya biaya tambahan yang tersembunyi.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-exceed-orange hover:shadow-xl transition duration-300 group">
+                    <div class="bg-green-100 text-exceed-green w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="wallet" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Manajemen COD Akurat</h3>
+                    <p class="text-gray-600 leading-relaxed">Penagihan tunai yang aman. Dana yang dicairkan dapat dipantau langsung secara transparan melalui Dashboard Klien Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami & Ajakan Kemitraan -->
+    <section id="tentang" class="bg-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12 bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100 shadow-sm">
+                <div class="w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kurir Pengiriman" class="rounded-2xl shadow-lg object-cover h-80 w-full" onerror="this.src='https://images.unsplash.com/photo-1550989460-0adf9ea622e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Mitra Logistik Terpercaya Anda di Papua</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Lahir dari pemahaman mendalam tentang lanskap ekspedisi daerah, Exceed Express hadir untuk menjembatani kebutuhan distribusi barang yang cepat, aman, dan transparan.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Dengan SOP yang ketat dan dukungan teknologi informasi Klien Portal yang inovatif, kami berkomitmen untuk mendukung penuh operasional UMKM dan Online Shop Anda.
+                    </p>
+                    <a href="https://wa.me/628215006669?text=Halo%20Admin%20Exceed%20Express,%20saya%20ingin%20bergabung%20menjadi%20mitra%20toko." target="_blank" class="inline-flex bg-exceed-green hover-bg-exceed-green-dark text-white font-bold px-8 py-4 rounded-xl shadow-lg transition duration-300 items-center gap-3">
+                        <i data-lucide="handshake" class="w-5 h-5"></i>
+                        <span>Bergabung Menjadi Mitra Toko</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Tim Manajemen Section -->
+    <section class="bg-white py-12 pb-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Di Balik Exceed Express</h2>
+                <div class="h-1 w-24 bg-exceed-orange mx-auto rounded"></div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto space-y-12">
+                <!-- Profil 1: CEO -->
+                <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 md:p-12 shadow-sm hover:shadow-md transition duration-300 flex flex-col md:flex-row items-center gap-10">
+                    <!-- Foto Profil -->
+                    <div class="w-48 h-48 shrink-0 relative group">
+                        <img src="https://drive.google.com/uc?export=view&id=1IfCPevjCxgKVnBoW4YgeAePsqyLy2nYp" alt="Bapak Ellyas" class="rounded-full w-full h-full object-cover shadow-lg border-4 border-white group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                        <div class="absolute bottom-2 right-2 bg-exceed-orange text-white p-2.5 rounded-full shadow-md">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Deskripsi Profil -->
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-1">Bapak Ellyas</h3>
+                        <p class="text-exceed-orange font-bold tracking-wide mb-5 text-sm uppercase">Founder & CEO</p>
+                        
+                        <div class="relative">
+                            <i data-lucide="quote" class="absolute -top-4 -left-6 w-8 h-8 text-gray-200 fill-current opacity-50 hidden md:block"></i>
+                            <p class="text-gray-700 leading-relaxed text-lg italic mb-4 font-medium relative z-10">
+                                "Sebagai sesama pelaku bisnis online, saya sangat memahami kendala logistik yang sering menghambat laju UMKM. Karena itulah Exceed Express hadir—tidak sekadar mengantar paket, tetapi mengantar kepercayaan dengan transparansi penuh."
+                            </p>
+                        </div>
+                        
+                        <p class="text-gray-500 leading-relaxed text-sm">
+                            Berbekal pengalaman lebih dari 12 tahun di bidang <strong>Sales</strong> dan pemahaman mendalam mengenai <strong>Supply Chain Management</strong>, beliau memastikan setiap alur operasional Exceed Express berjalan efisien. Latar belakangnya sebagai praktisi bisnis menjadikannya sangat peka terhadap kebutuhan UMKM di Jayapura, merancang solusi yang tepat sasaran.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Profil 2: CFO -->
+                <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 md:p-12 shadow-sm hover:shadow-md transition duration-300 flex flex-col md:flex-row-reverse items-center gap-10">
+                    <!-- Foto Profil -->
+                    <div class="w-48 h-48 shrink-0 relative group">
+                        <!-- Ganti URL src di bawah ini dengan link foto Ibu Heidy jika ada -->
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="NY. Al Fajri Heidy" class="rounded-full w-full h-full object-cover shadow-lg border-4 border-white group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                        <div class="absolute bottom-2 left-2 bg-exceed-green text-white p-2.5 rounded-full shadow-md">
+                            <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Deskripsi Profil -->
+                    <div class="text-center md:text-right">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-1">NY. Al Fajri Heidy</h3>
+                        <p class="text-exceed-green font-bold tracking-wide mb-5 text-sm uppercase">Chief Financial Officer (CFO)</p>
+                        
+                        <div class="relative">
+                            <i data-lucide="quote" class="absolute -top-4 -right-6 w-8 h-8 text-gray-200 fill-current opacity-50 hidden md:block rotate-180"></i>
+                            <p class="text-gray-700 leading-relaxed text-lg italic mb-4 font-medium relative z-10">
+                                "Kesehatan finansial adalah detak jantung setiap bisnis. Kami memastikan setiap rupiah dana COD milik mitra toko dikelola dengan kehati-hatian, akurasi, dan integritas tinggi."
+                            </p>
+                        </div>
+                        
+                        <p class="text-gray-500 leading-relaxed text-sm">
+                            Memiliki latar belakang pendidikan di bidang kesehatan membentuk karakternya yang sangat teliti, analitis, dan memiliki empati tinggi. Dipadukan dengan pengalaman profesional selama 5 tahun di bidang <strong>Administrasi Keuangan</strong>, beliau memegang peranan krusial dalam mengawal perputaran arus kas perusahaan dan memastikan pencairan dana mitra berjalan presisi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-gray-800 pb-8 mb-8">
+                <!-- Info Brand -->
+                <div>
+                    <div class="text-2xl font-black text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="package-check" class="text-exceed-orange w-6 h-6"></i>
+                        EXCEED EXPRESS
+                    </div>
+                    <p class="text-gray-400 mb-4 pr-4">Kelancaran Bisnis Anda, Prioritas Pengiriman Kami. Solusi logistik lokal Jayapura dengan sistem COD terbaik.</p>
+                </div>
+                
+                <!-- Kontak -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-exceed-orange shrink-0 mt-0.5"></i>
+                            <span>Jayapura, Papua<br>Indonesia</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-exceed-orange shrink-0"></i>
+                            <span>0821-5006-6669 (Admin/CS)</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="document.getElementById('inputResi').focus(); window.scrollTo(0,0); return false;" class="hover:text-exceed-orange transition">Cek Resi</a></li>
+                        <li><a href="https://exceedexpressid.github.io/Portal-klien/" target="_blank" class="hover:text-exceed-orange transition">Login Klien Portal</a></li>
+                        <li><a href="#" class="hover:text-exceed-orange transition">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-exceed-orange transition">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Exceed Express. Hak Cipta Dilindungi.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pop-Up Lacak Resi -->
+    <div id="modalResi" class="fixed inset-0 bg-black/60 z-[100] hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl p-6 md:p-8 max-w-md w-full mx-4 shadow-2xl relative transform scale-95 transition-transform duration-300" id="modalResiContent">
+            <button onclick="tutupModal()" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-orange-100 text-exceed-orange rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="box" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Status Resi</h3>
+                <p class="text-gray-500 font-semibold mt-1" id="modalNoResi">EXCD...</p>
+            </div>
+
+            <!-- State: Sedang Loading -->
+            <div id="stateLoading" class="text-center py-6">
+                <i data-lucide="loader-2" class="w-8 h-8 animate-spin text-exceed-orange mx-auto mb-3"></i>
+                <p class="text-gray-600 font-medium">Menghubungi server...</p>
+            </div>
+
+            <!-- State: Hasil/Error -->
+            <div id="stateResult" class="hidden">
+                <div class="bg-gray-50 rounded-xl p-5 border border-gray-100 text-center">
+                    <p id="teksHasil" class="text-gray-700"></p>
+                </div>
+            </div>
+            
+            <button onclick="tutupModal()" class="w-full mt-6 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-3 rounded-xl transition">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Inisialisasi Lucide Icons & Script Lacak -->
+    <script>
+        lucide.createIcons();
+
+        // Fungsi Animasi Buka/Tutup Modal
+        function bukaModal() {
+            const modal = document.getElementById('modalResi');
+            const content = document.getElementById('modalResiContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function tutupModal() {
+            const modal = document.getElementById('modalResi');
+            const content = document.getElementById('modalResiContent');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        // Fungsi untuk Lacak Resi (Tarik data dari API)
+        async function lacakResi() {
+            const noResi = document.getElementById('inputResi').value;
+            if(noResi.trim() === '') {
+                alert('Peringatan: Silakan masukkan nomor resi terlebih dahulu.');
+                return;
+            }
+            
+            // Siapkan tampilan modal
+            document.getElementById('modalNoResi').innerText = noResi;
+            document.getElementById('stateLoading').classList.remove('hidden');
+            document.getElementById('stateResult').classList.add('hidden');
+            bukaModal();
+            
+            // Link API Google Apps Script Anda yang terbaru
+            const urlWebApps = 'https://script.google.com/macros/s/AKfycbxXQ8ihFI-3dJ3VqznG4oxM63FrOfpffjwlLmsovm4zFM16gXRZv60Lz5cJMfDMwpjS/exec'; 
+            
+            try {
+                // Menambahkan parameter ?action=cekResi (Sistem akan membaca perintah ini)
+                const response = await fetch(`${urlWebApps}?action=cekResi&resi=${encodeURIComponent(noResi)}`);
+                const data = await response.json();
+                
+                document.getElementById('stateLoading').classList.add('hidden');
+                document.getElementById('stateResult').classList.remove('hidden');
+                
+                const teksHasil = document.getElementById('teksHasil');
+                
+                // Jika script memunculkan pesan error
+                if(data.status === 'error') {
+                    teksHasil.innerHTML = `
+                        <span class="text-red-500 font-bold block mb-2 text-lg">Tidak Dapat Dilacak</span>
+                        <span class="text-sm text-gray-600 block">Pesan Server: <i>"${data.message}"</i></span>`;
+                } else {
+                    // Jika sukses menemukan data, format tampilannya agar rapi dan LENGKAP
+                    teksHasil.innerHTML = `
+                        <div class="border-b border-gray-200 pb-4 mb-4">
+                            <div class="inline-flex items-center justify-center p-2 bg-green-100 rounded-full mb-3 shadow-sm">
+                                <i data-lucide="check-circle" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <span class="text-green-600 font-extrabold block text-xl mb-1">Paket Ditemukan!</span>
+                            <p class="text-sm text-gray-500">No. Resi: <strong class="text-gray-800">${data.data.resi || noResi}</strong></p>
+                        </div>
+                        
+                        <div class="text-left space-y-4 text-sm text-gray-700">
+                            <!-- Status Highlight -->
+                            <div class="bg-orange-50 p-3 rounded-xl border border-orange-100 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-gray-700">Status Terkini</span>
+                                <span class="font-black text-exceed-orange uppercase px-3 py-1 bg-white rounded-lg shadow-sm border border-orange-100">${data.data.status || '-'}</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-y-4 gap-x-4 pt-2">
+                                <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                    <p class="text-xs text-gray-500 mb-1">Tanggal</p>
+                                    <p class="font-bold text-gray-800">${data.data.tanggal || '-'}</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                    <p class="text-xs text-gray-500 mb-1">ID Kurir</p>
+                                    <p class="font-bold text-gray-800 truncate">${data.data.kurir || '-'}</p>
+                                </div>
+                                
+                                ${data.data.pengirim ? `
+                                <div class="col-span-2 border-t border-gray-100 pt-3">
+                                    <p class="text-xs text-gray-500 mb-1">Toko Pengirim</p>
+                                    <p class="font-bold text-gray-800 flex items-center gap-2"><i data-lucide="store" class="w-4 h-4 text-gray-400"></i> ${data.data.pengirim}</p>
+                                </div>` : ''}
+                                
+                                ${data.data.penerima ? `
+                                <div class="col-span-2">
+                                    <p class="text-xs text-gray-500 mb-1">Penerima</p>
+                                    <p class="font-bold text-gray-800 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-gray-400"></i> ${data.data.penerima}</p>
+                                </div>` : ''}
+                                
+                                ${data.data.alamat ? `
+                                <div class="col-span-2">
+                                    <p class="text-xs text-gray-500 mb-1">Alamat Pengiriman</p>
+                                    <p class="font-medium text-gray-600 flex items-start gap-2 leading-relaxed"><i data-lucide="map-pin" class="w-4 h-4 text-gray-400 mt-0.5 shrink-0"></i> <span>${data.data.alamat}</span></p>
+                                </div>` : ''}
+                                
+                                ${data.data.tagihan && data.data.tagihan > 0 ? `
+                                <div class="col-span-2 bg-green-50 p-4 rounded-xl border border-green-200 flex justify-between items-center mt-2 shadow-sm">
+                                    <span class="font-bold text-gray-700">Total Tagihan (COD)</span>
+                                    <span class="font-black text-xl text-exceed-green">Rp ${Number(data.data.tagihan).toLocaleString('id-ID')}</span>
+                                </div>` : ''}
+                            </div>
+                        </div>`;
+                    
+                    // Render ulang icon lucide karena ditambahkan secara dinamis
+                    lucide.createIcons();
+                }
+
+            } catch (error) {
+                document.getElementById('stateLoading').classList.add('hidden');
+                document.getElementById('stateResult').classList.remove('hidden');
+                document.getElementById('teksHasil').innerHTML = `<span class="text-orange-500 font-bold block mb-2">Terjadi Kesalahan Jaringan</span><span class="text-sm">Silakan periksa koneksi internet Anda atau coba lagi nanti.</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
